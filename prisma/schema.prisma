@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  WALLET
+  BROKERAGE
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+  INVESTMENT
+  INVOICE_PAYMENT
+}
+
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
+
+enum PaymentMethod {
+  PIX
+  CREDIT_CARD
+  DEBIT
+  CASH
+  BOLETO
+}
+
+enum TransactionStatus {
+  COMPLETED
+  PENDING
+}
+
+enum InvoiceStatus {
+  OPEN
+  CLOSED
+  PAID
+  OVERDUE
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  accounts     Account[]
+  cards        CreditCard[]
+  transactions Transaction[]
+  categories   Category[]
+}
+
+model Category {
+  id        String       @id @default(uuid())
+  userId    String
+  name      String
+  type      CategoryType
+  color     String       @default("#64748b")
+  icon      String?
+  createdAt DateTime     @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@unique([userId, name, type])
+  @@index([userId, type])
+}
+
+model Account {
+  id             String        @id @default(uuid())
+  userId         String
+  name           String
+  type           AccountType
+  initialBalance Decimal       @default(0) @db.Decimal(14, 2)
+  currentBalance Decimal       @default(0) @db.Decimal(14, 2)
+  isArchived     Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions   Transaction[] @relation("TxAccount")
+  outgoing       Transaction[] @relation("TxSource")
+  cards          CreditCard[]
+  invoicesPaid   Invoice[]     @relation("InvoicePaidFrom")
+
+  @@index([userId])
+}
+
+model CreditCard {
+  id               String        @id @default(uuid())
+  userId           String
+  name             String
+  brand            String?
+  creditLimit      Decimal       @db.Decimal(14, 2)
+  closingDay       Int
+  dueDay           Int
+  defaultAccountId String
+  isArchived       Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  defaultAccount   Account       @relation(fields: [defaultAccountId], references: [id])
+  invoices         Invoice[]
+  transactions     Transaction[]
+
+  @@index([userId])
+}
+
+model Invoice {
+  id                String        @id @default(uuid())
+  creditCardId      String
+  referenceMonth    Int
+  referenceYear     Int
+  openingDate       DateTime      @db.Date
+  closingDate       DateTime      @db.Date
+  dueDate           DateTime      @db.Date
+  status            InvoiceStatus @default(OPEN)
+  totalAmount       Decimal       @default(0) @db.Decimal(14, 2)
+  paidAmount        Decimal       @default(0) @db.Decimal(14, 2)
+  paidAt            DateTime?
+  paidFromAccountId String?
+  createdAt         DateTime      @default(now())
+  creditCard        CreditCard    @relation(fields: [creditCardId], references: [id], onDelete: Cascade)
+  paidFromAccount   Account?      @relation("InvoicePaidFrom", fields: [paidFromAccountId], references: [id])
+  transactions      Transaction[]
+
+  @@unique([creditCardId, referenceYear, referenceMonth])
+  @@index([status, dueDate])
+}
+
+model Transaction {
+  id                   String            @id @default(uuid())
+  userId               String
+  description          String
+  amount               Decimal           @db.Decimal(14, 2)
+  date                 DateTime          @db.Date
+  type                 TransactionType
+  paymentMethod        PaymentMethod
+  status               TransactionStatus @default(COMPLETED)
+  notes                String?
+  accountId            String?
+  destinationAccountId String?
+  creditCardId         String?
+  invoiceId            String?
+  categoryId           String?
+  category             Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  installmentNumber    Int?
+  totalInstallments    Int?
+  installmentGroupId   String?
+  deletedAt            DateTime?
+  createdAt            DateTime          @default(now())
+  user                 User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account              Account?          @relation("TxAccount", fields: [accountId], references: [id])
+  destinationAccount   Account?          @relation("TxSource", fields: [destinationAccountId], references: [id])
+  creditCard           CreditCard?       @relation(fields: [creditCardId], references: [id])
+  invoice              Invoice?          @relation(fields: [invoiceId], references: [id])
+
+  @@index([userId, date])
+  @@index([invoiceId])
+  @@index([installmentGroupId])
+}
