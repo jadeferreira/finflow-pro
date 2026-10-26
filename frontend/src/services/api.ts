@@ -1,12 +1,11 @@
-
-import axios from 'axios';
+import axios from "axios";
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3001',
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3001",
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('finflow_token');
+  const token = localStorage.getItem("finflow_token");
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
