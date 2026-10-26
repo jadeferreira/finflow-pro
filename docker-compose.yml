@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: finflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "finflow_local"
+      POSTGRES_DB: finflow
+    ports:
+      - "5433:5432"
+    volumes:
+      - finflow_data:/var/lib/postgresql/data
+volumes:
+  finflow_data:
