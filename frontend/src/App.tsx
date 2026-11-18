@@ -846,22 +846,21 @@ setOpenNewTransaction(false);
                         <th>Categoria</th>
                         <th>Data</th>
                         <th>Valor</th>
-                        <th aria-label="Ações" />
                       </tr>
                     </thead>
 
                     <tbody>
                       {transactionsLoading ? (
                         <tr>
-                          <td colSpan={5}>Carregando transações...</td>
+                          <td colSpan={4}>Carregando transações...</td>
                         </tr>
                       ) : transactionsError ? (
                         <tr>
-                          <td colSpan={5}>{transactionsError}</td>
+                          <td colSpan={4}>{transactionsError}</td>
                         </tr>
                       ) : transactions.length === 0 ? (
                         <tr>
-                          <td colSpan={5}>Nenhuma transação neste mês.</td>
+                          <td colSpan={4}>Nenhuma transação neste mês.</td>
                         </tr>
                       ) : (
                         transactions.slice(0, 4).map((transaction) => {
@@ -906,15 +905,6 @@ setOpenNewTransaction(false);
                               >
                                 {isIncome ? "+" : "−"}{" "}
                                 {currency(Math.abs(amount))}
-                              </td>
-
-                              <td>
-                                <button
-                                  className="more-button"
-                                  aria-label={`Opções de ${transaction.description}`}
-                                >
-                                  <MoreHorizontal size={19} />
-                                </button>
                               </td>
                             </tr>
                           );
