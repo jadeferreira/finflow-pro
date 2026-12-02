@@ -20,12 +20,33 @@ Atualmente, os módulos de **Visão geral** e **Transações** estão em fase de
 - **Controle de movimentações:** registre, edite e organize receitas e despesas de forma rápida.
 - **Estrutura pensada para crescer:** base preparada para evoluir com contas, cartões, categorias e relatórios.
 
+## Screenshots
+
+Confira algumas telas do FinFlow Pro:
+
+### Autenticação
+
+<p align="center">
+  <img src="docs/screenshots/login.png" alt="Tela de login do FinFlow Pro" width="80%" />
+</p>
+
+### Visão geral e transações
+
+<p align="center">
+  <img src="docs/screenshots/recentes.png" alt="Visão geral das movimentações recentes" width="48%" />
+  <img src="docs/screenshots/transacoes.png" alt="Tela de transações" width="48%" />
+</p>
+
+### Cadastro de transações
+
+<p align="center">
+  <img src="docs/screenshots/criartransacao.png" alt="Tela de criação de transação" width="80%" />
+</p>
+
 ## Tecnologias
 
 - **Backend:** NestJS, TypeScript, Prisma ORM e PostgreSQL
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS e shadcn/ui
-
-## Como executar localmente
 
 ### Pré-requisitos
 - Node.js 20+
