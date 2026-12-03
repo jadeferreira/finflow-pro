@@ -24,24 +24,37 @@ Atualmente, os módulos de **Visão geral** e **Transações** estão em fase de
 
 Confira algumas telas do FinFlow Pro:
 
-### Autenticação
+| Autenticação |
+|:---:|
+| <img src="frontend/docs/screenshots/login.png" alt="Autenticação" width="100%"> 
+
+###
+
+| Visão geral | Transações recentes |
+|:---:|:---:|
+| <img src="frontend/docs/screenshots/visaogeral.png" alt="Visão geral" width="100%"> | <img src="frontend/docs/screenshots/recentes.png" alt="Transações recentes" width="100%"> |
+
+<!-- ### Visão geral e transações recentes
 
 <p align="center">
-  <img src="frontend/docs/screenshots/login.png" alt="Tela de login do FinFlow Pro" width="80%" />
-</p>
+  <img src="frontend/docs/screenshots/visaogeral.png" alt="Tela de transações" width="80%" />
 
-### Visão geral e transações
+  <img src="frontend/docs/screenshots/recentes.png" alt="Visão geral das movimentações recentes" width="80%" />
+</p> -->
+
+###
+
+| Transações | Cadastro de transação |
+|:---:|:---:|
+| <img src="frontend/docs/screenshots/transacoes.png" alt="Tela de transações" width="100%"> | <img src="frontend/docs/screenshots/criartransacao.png" alt="Cadastro de transação" width="100%"> |
+
+<!-- ### Transação e Cadastro de transações
 
 <p align="center">
-  <img src="frontend/docs/screenshots/recentes.png" alt="Visão geral das movimentações recentes" width="48%" />
-  <img src="frontend/docs/screenshots/transacoes.png" alt="Tela de transações" width="48%" />
-</p>
+  <img src="frontend/docs/screenshots/transacoes.png" alt="Tela de criação de transação" width="80%" /> 
 
-### Cadastro de transações
-
-<p align="center">
   <img src="frontend/docs/screenshots/criartransacao.png" alt="Tela de criação de transação" width="80%" />
-</p>
+</p> -->
 
 ## Tecnologias
 
